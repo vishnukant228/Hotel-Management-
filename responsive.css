@@ -1,0 +1,231 @@
+/* =============================================
+   LUXESTAY — RESPONSIVE STYLESHEET
+   ============================================= */
+
+/* ---- TABLET (max 1024px) ---- */
+@media (max-width: 1024px) {
+  .rooms-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .amenities-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .amenities-imgs {
+    height: 380px;
+    order: -1;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+  .dest-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dest-card:nth-child(4),
+  .dest-card:nth-child(5) {
+    display: none;
+  }
+  .testi-card {
+    min-width: calc(50% - 14px);
+  }
+  .newsletter-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .newsletter-form input {
+    width: 240px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+/* ---- TABLET SMALL (max 768px) ---- */
+@media (max-width: 768px) {
+  /* Navbar */
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(13,13,13,0.98);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    z-index: 999;
+  }
+  .nav-links.open { display: flex; }
+  .nav-link {
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+  .hamburger { display: flex; z-index: 1001; }
+  .btn-book-nav { display: none; }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* Hero */
+  .hero-title { font-size: 2.6rem; }
+  .hero-btns { flex-direction: column; align-items: center; gap: 12px; }
+  .btn-primary, .btn-ghost { width: 240px; justify-content: center; }
+
+  /* Booking */
+  .booking-card { padding: 28px 22px; }
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stats */
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-number { font-size: 2.4rem; }
+
+  /* Rooms */
+  .rooms-section { padding: 64px 20px; }
+  .rooms-grid { grid-template-columns: 1fr; max-width: 480px; }
+
+  /* Gallery */
+  .gallery-section { padding: 64px 20px; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery-item.g-tall {
+    grid-row: span 1;
+    aspect-ratio: 4/3;
+  }
+  .gallery-item.g-wide {
+    grid-column: span 2;
+  }
+
+  /* Destinations */
+  .destinations-section { padding: 64px 20px; }
+  .dest-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dest-card:nth-child(4),
+  .dest-card:nth-child(5) {
+    display: block;
+  }
+  .dest-card:nth-child(5) { display: none; }
+
+  /* Testimonials */
+  .testi-card {
+    min-width: calc(100%);
+  }
+
+  /* Amenities */
+  .amenity-list {
+    grid-template-columns: 1fr;
+  }
+  .amenities-imgs { height: 300px; }
+  .amen-top { width: 80%; height: 220px; }
+  .amen-bot { width: 60%; height: 160px; }
+
+  /* Newsletter */
+  .newsletter-inner { gap: 28px; }
+  .newsletter-form {
+    flex-direction: column;
+    width: 100%;
+    max-width: 360px;
+  }
+  .newsletter-form input {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid rgba(201,168,76,0.35);
+  }
+  .newsletter-form button {
+    border-radius: var(--radius-sm);
+    padding: 13px;
+  }
+
+  /* Contact */
+  .form-row { grid-template-columns: 1fr; }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: span 2;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+    padding-bottom: 24px;
+  }
+
+  /* Section padding */
+  .amenities-section,
+  .testimonials-section,
+  .contact-section {
+    padding: 64px 20px;
+  }
+
+  /* Modal */
+  .modal-box { padding: 28px 20px; }
+  .booking-modal-box { padding: 36px 24px; }
+}
+
+/* ---- MOBILE (max 480px) ---- */
+@media (max-width: 480px) {
+  .hero-title { font-size: 2rem; }
+  .hero-subtitle { font-size: 0.92rem; }
+  .section-title { font-size: 1.8rem; }
+  .booking-bar { padding: 40px 16px; }
+  .booking-card { border-radius: var(--radius-lg); }
+
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .stat-number { font-size: 2rem; }
+
+  .filter-tabs { gap: 8px; }
+  .filter-btn { padding: 7px 16px; font-size: 0.76rem; }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-item.g-wide {
+    grid-column: span 1;
+    aspect-ratio: 4/3;
+  }
+
+  .dest-grid { grid-template-columns: 1fr 1fr; }
+  .dest-card:nth-child(5) { display: block; }
+
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: span 1; }
+  .footer-col { display: none; }
+  .footer-col:first-of-type { display: block; }
+
+  .nav-container { padding: 0 16px; }
+  .rooms-section, .gallery-section, .destinations-section { padding: 56px 16px; }
+
+  .testi-quote { font-size: 0.96rem; }
+}
+
+/* ---- HOVER NONE (touch devices) ---- */
+@media (hover: none) {
+  .room-overlay { opacity: 1; background: rgba(0,0,0,0.25); }
+  .gallery-caption { transform: translateY(0); }
+  .room-card:hover { transform: none; }
+  .dest-card:hover { transform: none; }
+}
+
+/* ---- REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

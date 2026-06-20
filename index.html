@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VK IMPERIAL — Premium Hotel Reservations</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon"><i class="fas fa-concierge-bell"></i></span>
+        <span class="logo-text">VK IMPERIAL</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#rooms" class="nav-link">Rooms</a></li>
+        <li><a href="#amenities" class="nav-link">Amenities</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#booking" class="btn-book-nav">Book Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&q=80')"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1920&q=80')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Welcome to VK IMPERIAL</p>
+      <h1 class="hero-title">Where Luxury <br/><em>Meets Comfort</em></h1>
+      <p class="hero-subtitle">Discover handpicked premium hotels across the world's most beautiful destinations.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-primary">Reserve Your Stay</a>
+        <a href="#rooms" class="btn-ghost">Explore Rooms</a>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots">
+      <button class="dot active" data-index="0"></button>
+      <button class="dot" data-index="1"></button>
+      <button class="dot" data-index="2"></button>
+    </div>
+    <div class="scroll-hint"><i class="fas fa-chevron-down"></i></div>
+  </section>
+
+  <!-- BOOKING SEARCH BAR -->
+  <section class="booking-bar" id="booking">
+    <div class="booking-card">
+      <h2 class="booking-title">Find Your Perfect Room</h2>
+      <div class="booking-form" id="bookingForm">
+        <div class="form-group">
+          <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+          <select id="destination">
+            <option value="">Select Destination</option>
+            <option>Maldives — Ocean Villas</option>
+            <option>Paris — City Centre</option>
+            <option>Bali — Ubud Resort</option>
+            <option>Dubai — Downtown</option>
+            <option>New York — Manhattan</option>
+            <option>Tokyo — Shibuya</option>
+            <option>Santorini — Cliffside</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar-check"></i> Check-In</label>
+          <input type="date" id="checkIn" />
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar-times"></i> Check-Out</label>
+          <input type="date" id="checkOut" />
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-users"></i> Guests</label>
+          <select id="guests">
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5+ Guests</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-bed"></i> Room Type</label>
+          <select id="roomType">
+            <option>Any Type</option>
+            <option>Deluxe Room</option>
+            <option>Suite</option>
+            <option>Villa</option>
+            <option>Penthouse</option>
+          </select>
+        </div>
+        <button class="btn-search" onclick="searchRooms()">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+      <div id="searchResult" class="search-result hidden"></div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="stats-strip">
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-number" data-target="320">0</span><span class="stat-suffix">+</span>
+        <p>Luxury Hotels</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="98">0</span><span class="stat-suffix">%</span>
+        <p>Guest Satisfaction</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="50">0</span><span class="stat-suffix">+</span>
+        <p>Destinations</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="120000">0</span><span class="stat-suffix">+</span>
+        <p>Happy Guests</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED ROOMS -->
+  <section class="rooms-section" id="rooms">
+    <div class="section-header">
+      <p class="section-eyebrow">Our Collection</p>
+      <h2 class="section-title">Featured Rooms & Suites</h2>
+      <p class="section-sub">Curated spaces designed for unforgettable stays</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="deluxe">Deluxe</button>
+      <button class="filter-btn" data-filter="suite">Suite</button>
+      <button class="filter-btn" data-filter="villa">Villa</button>
+      <button class="filter-btn" data-filter="penthouse">Penthouse</button>
+    </div>
+    <div class="rooms-grid" id="roomsGrid">
+
+      <div class="room-card" data-category="deluxe">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Deluxe Ocean View" loading="lazy"/>
+          <span class="room-badge">Best Seller</span>
+          <div class="room-overlay">
+            <button class="btn-view" onclick="openModal('deluxe1')">View Details</button>
+          </div>
+        </div>
+        <div class="room-info">
+          <div class="room-meta">
+            <span class="room-type">Deluxe Room</span>
+            <div class="room-rating"><i class="fas fa-star"></i> 4.9</div>
+          </div>
+          <h3 class="room-name">Ocean View Deluxe</h3>
+          <p class="room-desc">Wake up to breathtaking ocean panoramas with a private balcony and premium amenities.</p>
+          <div class="room-features">
+            <span><i class="fas fa-wifi"></i> Free WiFi</span>
+            <span><i class="fas fa-snowflake"></i> AC</span>
+            <span><i class="fas fa-utensils"></i> Breakfast</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="price-from">from</span> $280 <span class="price-night">/night</span></div>
+            <button class="btn-book" onclick="bookRoom('Ocean View Deluxe', 280)">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card" data-category="suite">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600&q=80" alt="Executive Suite" loading="lazy"/>
+          <span class="room-badge luxury">Luxury</span>
+          <div class="room-overlay">
+            <button class="btn-view" onclick="openModal('suite1')">View Details</button>
+          </div>
+        </div>
+        <div class="room-info">
+          <div class="room-meta">
+            <span class="room-type">Suite</span>
+            <div class="room-rating"><i class="fas fa-star"></i> 5.0</div>
+          </div>
+          <h3 class="room-name">Executive Suite</h3>
+          <p class="room-desc">Spacious living and sleeping areas with a dedicated butler service for the ultimate indulgence.</p>
+          <div class="room-features">
+            <span><i class="fas fa-hot-tub"></i> Jacuzzi</span>
+            <span><i class="fas fa-concierge-bell"></i> Butler</span>
+            <span><i class="fas fa-wine-glass-alt"></i> Minibar</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="price-from">from</span> $550 <span class="price-night">/night</span></div>
+            <button class="btn-book" onclick="bookRoom('Executive Suite', 550)">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card" data-category="villa">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="Private Villa" loading="lazy"/>
+          <span class="room-badge villa">Private</span>
+          <div class="room-overlay">
+            <button class="btn-view" onclick="openModal('villa1')">View Details</button>
+          </div>
+        </div>
+        <div class="room-info">
+          <div class="room-meta">
+            <span class="room-type">Villa</span>
+            <div class="room-rating"><i class="fas fa-star"></i> 4.8</div>
+          </div>
+          <h3 class="room-name">Overwater Villa</h3>
+          <p class="room-desc">Your own private sanctuary above turquoise waters with direct lagoon access and plunge pool.</p>
+          <div class="room-features">
+            <span><i class="fas fa-swimming-pool"></i> Pool</span>
+            <span><i class="fas fa-umbrella-beach"></i> Beach</span>
+            <span><i class="fas fa-spa"></i> Spa</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="price-from">from</span> $1,200 <span class="price-night">/night</span></div>
+            <button class="btn-book" onclick="bookRoom('Overwater Villa', 1200)">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card" data-category="penthouse">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1619292893771-bf2da8f6c0e2?w=600&q=80" alt="Penthouse" loading="lazy"/>
+          <span class="room-badge penthouse">Premium</span>
+          <div class="room-overlay">
+            <button class="btn-view" onclick="openModal('pent1')">View Details</button>
+          </div>
+        </div>
+        <div class="room-info">
+          <div class="room-meta">
+            <span class="room-type">Penthouse</span>
+            <div class="room-rating"><i class="fas fa-star"></i> 5.0</div>
+          </div>
+          <h3 class="room-name">Sky Penthouse</h3>
+          <p class="room-desc">The pinnacle of luxury — a rooftop residence with panoramic city views and private terrace.</p>
+          <div class="room-features">
+            <span><i class="fas fa-city"></i> City View</span>
+            <span><i class="fas fa-car"></i> Valet</span>
+            <span><i class="fas fa-dumbbell"></i> Gym</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="price-from">from</span> $2,500 <span class="price-night">/night</span></div>
+            <button class="btn-book" onclick="bookRoom('Sky Penthouse', 2500)">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card" data-category="deluxe">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560185009-5bf9f2849488?w=600&q=80" alt="Garden Deluxe" loading="lazy"/>
+          <div class="room-overlay">
+            <button class="btn-view" onclick="openModal('deluxe2')">View Details</button>
+          </div>
+        </div>
+        <div class="room-info">
+          <div class="room-meta">
+            <span class="room-type">Deluxe Room</span>
+            <div class="room-rating"><i class="fas fa-star"></i> 4.7</div>
+          </div>
+          <h3 class="room-name">Garden Terrace Room</h3>
+          <p class="room-desc">Serene garden views from your private terrace, perfect for a peaceful romantic getaway.</p>
+          <div class="room-features">
+            <span><i class="fas fa-leaf"></i> Garden</span>
+            <span><i class="fas fa-wifi"></i> WiFi</span>
+            <span><i class="fas fa-coffee"></i> Coffee</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="price-from">from</span> $220 <span class="price-night">/night</span></div>
+            <button class="btn-book" onclick="bookRoom('Garden Terrace Room', 220)">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="room-card" data-category="suite">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Royal Suite" loading="lazy"/>
+          <span class="room-badge luxury">Royal</span>
+          <div class="room-overlay">
+            <button class="btn-view" onclick="openModal('suite2')">View Details</button>
+          </div>
+        </div>
+        <div class="room-info">
+          <div class="room-meta">
+            <span class="room-type">Suite</span>
+            <div class="room-rating"><i class="fas fa-star"></i> 4.9</div>
+          </div>
+          <h3 class="room-name">Royal Honeymoon Suite</h3>
+          <p class="room-desc">Romantic rose-petal décor, champagne on arrival, and a four-poster king bed.</p>
+          <div class="room-features">
+            <span><i class="fas fa-heart"></i> Romantic</span>
+            <span><i class="fas fa-bath"></i> Bathtub</span>
+            <span><i class="fas fa-glass-cheers"></i> Champagne</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price"><span class="price-from">from</span> $680 <span class="price-night">/night</span></div>
+            <button class="btn-book" onclick="bookRoom('Royal Honeymoon Suite', 680)">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section class="amenities-section" id="amenities">
+    <div class="amenities-inner">
+      <div class="amenities-text">
+        <p class="section-eyebrow">World-Class</p>
+        <h2 class="section-title">Hotel Amenities</h2>
+        <p class="section-sub">Every detail crafted to perfection for an extraordinary experience.</p>
+        <div class="amenity-list">
+          <div class="amenity-item"><i class="fas fa-swimming-pool"></i><div><strong>Infinity Pool</strong><p>Panoramic rooftop pools with skyline views</p></div></div>
+          <div class="amenity-item"><i class="fas fa-spa"></i><div><strong>Luxury Spa</strong><p>Full-service wellness & rejuvenation centre</p></div></div>
+          <div class="amenity-item"><i class="fas fa-utensils"></i><div><strong>Fine Dining</strong><p>Award-winning restaurants & private dining</p></div></div>
+          <div class="amenity-item"><i class="fas fa-dumbbell"></i><div><strong>Fitness Centre</strong><p>State-of-the-art gym open 24 hours</p></div></div>
+          <div class="amenity-item"><i class="fas fa-concierge-bell"></i><div><strong>24/7 Concierge</strong><p>Dedicated team for all your requests</p></div></div>
+          <div class="amenity-item"><i class="fas fa-car"></i><div><strong>Valet Parking</strong><p>Complimentary for all suite guests</p></div></div>
+        </div>
+      </div>
+      <div class="amenities-imgs">
+        <img class="amen-img amen-top" src="https://images.unsplash.com/photo-1600011689032-8b628b8a8747?w=600&q=80" alt="Pool"/>
+        <img class="amen-img amen-bot" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80" alt="Spa"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header">
+      <p class="section-eyebrow">Visual Journey</p>
+      <h2 class="section-title">Our Gallery</h2>
+      <p class="section-sub">A glimpse into your next extraordinary escape</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g-tall" onclick="openLightbox('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&q=90')">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80" alt="Hotel Lobby"/>
+        <div class="gallery-caption">Grand Lobby</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1200&q=90')">
+        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80" alt="Pool"/>
+        <div class="gallery-caption">Rooftop Pool</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=90')">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant"/>
+        <div class="gallery-caption">Fine Dining</div>
+      </div>
+      <div class="gallery-item g-wide" onclick="openLightbox('https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1200&q=90')">
+        <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80" alt="Beach"/>
+        <div class="gallery-caption">Private Beach</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1200&q=90')">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80" alt="Spa"/>
+        <div class="gallery-caption">Wellness Spa</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="destinations-section">
+    <div class="section-header">
+      <p class="section-eyebrow">Explore</p>
+      <h2 class="section-title">Top Destinations</h2>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card" onclick="selectDest('Maldives — Ocean Villas')">
+        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&q=80" alt="Maldives"/>
+        <div class="dest-info"><h3>Maldives</h3><p>12 Hotels</p></div>
+      </div>
+      <div class="dest-card" onclick="selectDest('Paris — City Centre')">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&q=80" alt="Paris"/>
+        <div class="dest-info"><h3>Paris</h3><p>8 Hotels</p></div>
+      </div>
+      <div class="dest-card" onclick="selectDest('Bali — Ubud Resort')">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=80" alt="Bali"/>
+        <div class="dest-info"><h3>Bali</h3><p>15 Hotels</p></div>
+      </div>
+      <div class="dest-card" onclick="selectDest('Dubai — Downtown')">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80" alt="Dubai"/>
+        <div class="dest-info"><h3>Dubai</h3><p>10 Hotels</p></div>
+      </div>
+      <div class="dest-card" onclick="selectDest('Santorini — Cliffside')">
+        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=500&q=80" alt="Santorini"/>
+        <div class="dest-info"><h3>Santorini</h3><p>6 Hotels</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header">
+      <p class="section-eyebrow">Guest Stories</p>
+      <h2 class="section-title">What Our Guests Say</h2>
+    </div>
+    <div class="testimonials-slider" id="testimonialsSlider">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The Overwater Villa was beyond our dreams. Every morning we woke up to turquoise waters — pure magic."</p>
+          <div class="testi-author">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah"/>
+            <div><strong>Sarah Mitchell</strong><span>Maldives Villa Guest</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The butler service at the Executive Suite was flawless. LuxeStay has set a new standard for luxury travel."</p>
+          <div class="testi-author">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="James"/>
+            <div><strong>James Chen</strong><span>Executive Suite Guest</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Our honeymoon in the Royal Suite was unforgettable. The team made everything perfect, from décor to dining."</p>
+          <div class="testi-author">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya"/>
+            <div><strong>Priya & Arjun Sharma</strong><span>Honeymoon Suite Guests</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The Sky Penthouse in Dubai was absolutely spectacular. The view at night was worth every penny."</p>
+          <div class="testi-author">
+            <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Marco"/>
+            <div><strong>Marco Rossi</strong><span>Penthouse Guest</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-controls">
+      <button onclick="slideTestimonials(-1)"><i class="fas fa-chevron-left"></i></button>
+      <button onclick="slideTestimonials(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2>Exclusive Offers & Deals</h2>
+        <p>Subscribe for early access to seasonal discounts and member-only rates.</p>
+      </div>
+      <div class="newsletter-form">
+        <input type="email" id="newsletterEmail" placeholder="Your email address" />
+        <button onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <p class="section-eyebrow">Get In Touch</p>
+      <h2 class="section-title">Contact Us</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div><strong>Address</strong><p>88 VK IMPERIAL, MUMBAI, MAHARASHTRA, INDIA</p></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <div><strong>Phone</strong><p>+191 9616000016</p></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div><strong>Email</strong><p>reservations@vkimperial.com</p></div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <div><strong>Reservations</strong><p>24 hours / 7 days a week</p></div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Full Name" required/>
+          <input type="email" placeholder="Email Address" required/>
+        </div>
+        <input type="text" placeholder="Subject"/>
+        <textarea placeholder="Your message..." rows="5" required></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon"><i class="fas fa-concierge-bell"></i></span><span class="logo-text">LuxeStay</span></div>
+        <p>Curating the world's finest hotel experiences since 2010. Your luxury journey starts here.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Room Types</h4>
+        <ul>
+          <li><a href="#">Deluxe Rooms</a></li>
+          <li><a href="#">Executive Suites</a></li>
+          <li><a href="#">Private Villas</a></li>
+          <li><a href="#">Penthouses</a></li>
+          <li><a href="#">Honeymoon Suites</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeStay. All rights reserved. Built with ❤️ for luxury travelers.</p>
+      <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-amex"></i>
+        <i class="fab fa-cc-paypal"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ROOM MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- BOOKING CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="bookingModal" onclick="closeBookingModal()">
+    <div class="booking-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeBookingModal()"><i class="fas fa-times"></i></button>
+      <div id="bookingModalContent"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Gallery"/>
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+
+  
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+</body>
